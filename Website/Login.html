@@ -1,0 +1,281 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Auth Forms</title>
+  <style>
+    * { margin: 0; padding: 0; box-sizing: border-box; font-family: Arial, sans-serif; }
+
+    body {
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      min-height: 100vh;
+      background: linear-gradient(135deg, #667eea, #764ba2);
+    }
+
+    .container {
+      background: #fff;
+      padding: 2rem 2.5rem;
+      border-radius: 12px;
+      box-shadow: 0 6px 20px rgba(0,0,0,0.15);
+      width: 340px;
+      text-align: center;
+      animation: fadeIn 0.6s ease-in-out;
+    }
+
+    h1 { margin-bottom: 1.2rem; color: #333; }
+
+    input {
+      width: 100%;
+      padding: 12px;
+      margin: 0.4rem 0;
+      border: 1px solid #ccc;
+      border-radius: 8px;
+      outline: none;
+      transition: border 0.3s ease;
+    }
+
+    input:focus {
+      border: 1px solid #667eea;
+      box-shadow: 0 0 6px rgba(102,126,234,0.4);
+    }
+
+    .error {
+      color: red;
+      font-size: 0.8rem;
+      margin-top: -5px;
+      margin-bottom: 8px;
+      text-align: left;
+    }
+
+    a {
+      display: inline-block;
+      margin: 0.8rem 0;
+      font-size: 0.9rem;
+      color: #667eea;
+      text-decoration: none;
+      cursor: pointer;
+    }
+    a:hover { color: #764ba2; }
+
+    .btn {
+      display: block;
+      width: 100%;
+      padding: 12px;
+      background: #667eea;
+      color: white;
+      font-size: 1rem;
+      text-align: center;
+      border-radius: 8px;
+      margin: 1rem 0;
+      transition: background 0.3s ease;
+      text-decoration: none;
+      cursor: pointer;
+    }
+
+    .btn:hover { background: #5a67d8; }
+
+    p { font-size: 0.9rem; color: #555; }
+    p a { color: #764ba2; font-weight: bold; cursor: pointer; }
+
+    .hidden { display: none; }
+
+    
+    .method-select {
+      display: flex;
+      justify-content: space-between;
+      margin-bottom: 1rem;
+    }
+
+    .option {
+      flex: 1;
+      margin: 0 5px;
+      padding: 12px;
+      border: 2px solid #ccc;
+      border-radius: 8px;
+      cursor: pointer;
+      transition: all 0.3s ease;
+      font-size: 0.95rem;
+      font-weight: 600;
+      color: #555;
+      text-align: center;
+      user-select: none;
+    }
+
+    .option:hover {
+      border-color: #667eea;
+      background: #f0f3ff;
+    }
+
+    .option.active {
+      border-color: #667eea;
+      background: #667eea;
+      color: white;
+      box-shadow: 0 3px 8px rgba(102,126,234,0.4);
+    }
+
+    @keyframes fadeIn {
+      from { opacity: 0; transform: translateY(-20px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+  </style>
+</head>
+<body>
+
+ 
+  <div class="container" id="loginForm">
+    <h1>Login</h1>
+    <input type="text" id="loginUser" placeholder="Username">
+    <div id="loginUserErr" class="error hidden">⚠️ You need to fill this</div>
+    <input type="password" id="loginPass" placeholder="Password">
+    <div id="loginPassErr" class="error hidden">⚠️ You need to fill this</div>
+    <a onclick="showForm('forgotForm')">Forgot password?</a>
+    <div class="btn" onclick="login()">Login</div>
+    <p>Don’t have an account? <a onclick="showForm('signupForm')">Sign up</a></p>
+  </div>
+
+ 
+  <div class="container hidden" id="signupForm">
+    <h1>Sign Up</h1>
+    <input type="text" id="signupUser" placeholder="Username">
+    <div id="signupUserErr" class="error hidden">⚠️ You need to fill this</div>
+    <input type="email" id="signupEmail" placeholder="Email">
+    <div id="signupEmailErr" class="error hidden">⚠️ You need to fill this</div>
+    <input type="password" id="signupPass" placeholder="Password">
+    <div id="signupPassErr" class="error hidden">⚠️ You need to fill this</div>
+    <div class="btn" onclick="signup()">Register</div>
+    <p>Already have an account? <a onclick="showForm('loginForm')">Login</a></p>
+  </div>
+
+  
+  <div class="container hidden" id="forgotForm">
+    <h1>Reset Password</h1>
+
+   
+    <div class="method-select">
+      <div class="option active" id="optEmail" onclick="setMethod('email')">Email</div>
+      <div class="option" id="optPhone" onclick="setMethod('phone')">Phone</div>
+    </div>
+
+    
+    <div id="emailInput">
+      <input type="email" id="forgotEmail" placeholder="Enter your email">
+      <div id="forgotEmailErr" class="error hidden">⚠️ Please enter your email</div>
+    </div>
+
+   
+    <div id="phoneInput" class="hidden">
+      <input type="tel" id="forgotPhone" placeholder="Enter your phone number">
+      <div id="forgotPhoneErr" class="error hidden">⚠️ Please enter your phone number</div>
+    </div>
+
+    <div id="resetBtn" class="btn" onclick="startCountdown(event)">Send Reset Link</div>
+    <p id="countdownText" class="hidden"></p>
+    <p>Remember your password? <a onclick="showForm('loginForm')">Login</a></p>
+  </div>
+
+  <script>
+    function showForm(formId) {
+      document.getElementById('loginForm').classList.add('hidden');
+      document.getElementById('signupForm').classList.add('hidden');
+      document.getElementById('forgotForm').classList.add('hidden');
+      document.getElementById(formId).classList.remove('hidden');
+    }
+
+    function login() {
+      let user = document.getElementById('loginUser');
+      let pass = document.getElementById('loginPass');
+      let errUser = document.getElementById('loginUserErr');
+      let errPass = document.getElementById('loginPassErr');
+
+      errUser.classList.add('hidden');
+      errPass.classList.add('hidden');
+
+      if (user.value.trim() === "") errUser.classList.remove('hidden');
+      if (pass.value.trim() === "") errPass.classList.remove('hidden');
+
+      if (user.value.trim() && pass.value.trim()) {
+        window.location.href = "Main.html"; 
+      }
+    }
+
+    function signup() {
+      let user = document.getElementById('signupUser');
+      let email = document.getElementById('signupEmail');
+      let pass = document.getElementById('signupPass');
+      let errUser = document.getElementById('signupUserErr');
+      let errEmail = document.getElementById('signupEmailErr');
+      let errPass = document.getElementById('signupPassErr');
+
+      errUser.classList.add('hidden');
+      errEmail.classList.add('hidden');
+      errPass.classList.add('hidden');
+
+      if (user.value.trim() === "") errUser.classList.remove('hidden');
+      if (email.value.trim() === "") errEmail.classList.remove('hidden');
+      if (pass.value.trim() === "") errPass.classList.remove('hidden');
+
+      if (user.value.trim() && email.value.trim() && pass.value.trim()) {
+        window.location.href = "Main.html"; 
+      }
+    }
+
+   
+    let currentMethod = "email";
+
+    function setMethod(method) {
+      currentMethod = method;
+      document.getElementById('optEmail').classList.remove('active');
+      document.getElementById('optPhone').classList.remove('active');
+
+      if (method === "email") {
+        document.getElementById('optEmail').classList.add('active');
+        document.getElementById('emailInput').classList.remove('hidden');
+        document.getElementById('phoneInput').classList.add('hidden');
+      } else {
+        document.getElementById('optPhone').classList.add('active');
+        document.getElementById('phoneInput').classList.remove('hidden');
+        document.getElementById('emailInput').classList.add('hidden');
+      }
+    }
+
+    function startCountdown(event) {
+      let email = document.getElementById('forgotEmail');
+      let phone = document.getElementById('forgotPhone');
+      let errEmail = document.getElementById('forgotEmailErr');
+      let errPhone = document.getElementById('forgotPhoneErr');
+      let countdownText = document.getElementById('countdownText');
+
+      errEmail.classList.add('hidden');
+      errPhone.classList.add('hidden');
+      countdownText.classList.add('hidden');
+
+      if (currentMethod === "email" && email.value.trim() === "") {
+        errEmail.classList.remove('hidden');
+        return;
+      }
+      if (currentMethod === "phone" && phone.value.trim() === "") {
+        errPhone.classList.remove('hidden');
+        return;
+      }
+
+      let timeLeft = 10;
+      countdownText.classList.remove('hidden');
+      countdownText.innerText = `Resend available in ${timeLeft}s`;
+
+      let timer = setInterval(() => {
+        timeLeft--;
+        countdownText.innerText = `Resend available in ${timeLeft}s`;
+
+        if (timeLeft <= 0) {
+          clearInterval(timer);
+          countdownText.innerHTML = `Didn’t get a code? <a onclick="startCountdown(event)">Resend</a>`;
+        }
+      }, 1000);
+    }
+  </script>
+
+</body>
+</html>

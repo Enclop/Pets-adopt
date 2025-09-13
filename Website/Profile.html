@@ -1,0 +1,90 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Profile | Pet Adopt</title>
+  <link rel="stylesheet" href="abt.css" class="css" >
+</head>
+<body>
+
+  <!-- Navbar -->
+  <section class="nav-bar">
+    <h1 class="logo">🐾 Pet Adopt</h1>
+    <div class="menu-toggle" id="menu-toggle">☰</div>
+    <ul class="nav-links" id="nav-links">
+      <li><a href="Pets.html">Pets</a></li>
+      <li><a href="About.html">About</a></li>
+      <li><a href="Services.html">Services</a></li>
+      <li><a href="Contact.html">Contact</a></li>
+      <li>
+        <a href="Profile.html" class="active">
+          <div class="profile">
+            <img src="https://cdn-icons-png.flaticon.com/512/847/847969.png" alt="Profile" id="profilePic">
+          </div>
+        </a>
+      </li>
+    </ul>
+  </section>
+
+  <!-- Hero -->
+  <section class="page-hero profile-hero" id="heroSection">
+    <div class="hero-content">
+      <h1>My Profile</h1>
+      <p>Manage your account and track adoptions.</p>
+    </div>
+  </section>
+
+  <!-- Profile Card -->
+  <section class="profile-section">
+    <div class="profile-card">
+      <img src="https://cdn-icons-png.flaticon.com/512/847/847969.png" alt="User" class="profile-avatar" id="profileAvatar">
+      <h3 id="profileName">John Doe</h3>
+      <p id="profileEmail">Email: john.doe@example.com</p>
+      <div class="profile-actions">
+        <button class="btn edit-btn">✏️ Edit Profile</button>
+        <a href="Login.html"><button class="btn logout-btn">🚪 Log Out</button></a>
+      </div>
+    </div>
+  </section>
+
+  <!-- Stories Section -->
+  <section class="stories-section">
+    <h2>📖 My Stories</h2>
+    <div id="storiesContainer"></div>
+  </section>
+
+  <!-- Edit Modal -->
+  <div class="modal" id="editModal">
+    <div class="modal-content">
+      <span class="close">&times;</span>
+      <h2>Edit Profile</h2>
+      <form id="editProfileForm">
+        <label for="name">Name</label>
+        <input type="text" id="editName" value="John Doe" required>
+        
+        <label for="email">Email</label>
+        <input type="email" id="editEmail" value="john.doe@example.com" required>
+        
+        <button type="submit" class="btn save-btn">💾 Save Changes</button>
+      </form>
+    </div>
+  </div>
+
+  <!-- Add Story Modal -->
+  <div class="modal" id="storyModal">
+    <div class="modal-content">
+      <span class="close">&times;</span>
+      <h2>Add Story</h2>
+      <form id="addStoryForm">
+        <label for="storyText">Your Story</label>
+        <textarea id="storyText" rows="4" placeholder="Write something..."></textarea>
+        
+        <button type="submit" class="btn save-btn">➕ Add Story</button>
+      </form>
+    </div>
+  </div>
+
+  <script src="func.js"></script>
+</body>
+</html>
